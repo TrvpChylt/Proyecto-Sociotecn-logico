@@ -1,4 +1,6 @@
-require("dotenv").config();
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const env = {
   port: Number(process.env.PORT) || 4000,
@@ -9,7 +11,11 @@ const env = {
     port: Number(process.env.DB_PORT) || 5432,
     database: process.env.DB_NAME || "intranet_polichacao",
     user: process.env.DB_USER || "postgres",
-    password: process.env.DB_PASSWORD || "",
+    password: String(process.env.DB_PASSWORD || ""),
+  },
+  jwt: {
+    secret: process.env.JWT_SECRET || "clave_temporal_polichacao_2026",
+    expiresIn: process.env.JWT_EXPIRES_IN || "8h",
   },
 };
 

@@ -6,10 +6,6 @@ const env = require("./config/env");
 const errorMiddleware = require("./middlewares/error.middleware");
 
 const authRoutes = require("./modules/auth/auth.routes");
-const usuariosRoutes = require("./modules/usuarios/usuarios.routes");
-const constanciasRoutes = require("./modules/constancias/constancias.routes");
-const permisosRoutes = require("./modules/permisos/permisos.routes");
-const vacacionesRoutes = require("./modules/vacaciones/vacaciones.routes");
 
 const app = express();
 
@@ -23,10 +19,12 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/usuarios", usuariosRoutes);
-app.use("/api/constancias", constanciasRoutes);
-app.use("/api/permisos", permisosRoutes);
-app.use("/api/vacaciones", vacacionesRoutes);
+
+// Los demás módulos se irán activando a medida que los vayamos armando:
+// app.use("/api/usuarios", require("./modules/usuarios/usuarios.routes"));
+// app.use("/api/constancias", require("./modules/constancias/constancias.routes"));
+// app.use("/api/permisos", require("./modules/permisos/permisos.routes"));
+// app.use("/api/vacaciones", require("./modules/vacaciones/vacaciones.routes"));
 
 app.use(errorMiddleware);
 

@@ -55,7 +55,7 @@ export default function HomePage({ onGoTalentoHumano }) {
 
       {/* Banner central */}
       <main className="flex-1 flex items-center justify-center p-7 bg-[radial-gradient(circle_at_top,rgba(30,58,138,0.28),rgba(15,23,42,0.92))]">
-        <div className="w-full max-w-[740px] min-h-[390px] rounded-3xl bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 border border-white/10 shadow-2xl p-7 flex flex-col justify-between">
+        <div className="w-full max-w-185 min-h-97.5 rounded-3xl bg-linear-to-br from-gray-900 via-gray-800 to-slate-900 border border-white/10 shadow-2xl p-7 flex flex-col justify-between">
           <div className="flex justify-between items-center">
             <span className="text-xs opacity-85">{activeSlide.badge}</span>
             <span className="text-[11px] font-bold bg-orange-500 text-gray-900 px-2.5 py-1 rounded-md">
